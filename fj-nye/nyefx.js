@@ -1,23 +1,15 @@
 (function(){var tries=0;function findDoc(){var q='section.fjx .bt';if(document.querySelector(q))return document;var ds=[];try{ds.push(parent.document)}catch(e){}for(var i=0;i<ds.length;i++){var d=ds[i];if(d.querySelector(q))return d;var fs=d.querySelectorAll('iframe');for(var j=0;j<fs.length;j++){try{var cd=fs[j].contentDocument;if(cd&&cd.querySelector(q))return cd}catch(e){}}}return null}function go(){var D=findDoc();if(!D){if(tries++<60)setTimeout(go,250);return;}
 (function(document){
 (function(){
-var w=document.querySelector('section.fjx');if(!w||document.querySelector('.fjring'))return;
-var hf=getComputedStyle(w.querySelector('h2')).fontFamily;
-var st=document.createElement('style');
-st.textContent='.fjring{width:100%;flex:0 0 100%;align-self:stretch;box-sizing:border-box;margin:0;background:linear-gradient(90deg,#0b1f17,#12291f 50%,#0b1f17);border-top:1px solid rgba(212,175,95,.35);border-bottom:1px solid rgba(212,175,95,.35);color:#f4ead4}'
-+'.fjring .in{max-width:1240px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}'
-+'.fjring .ic{font-size:30px;line-height:1}'
-+'.fjring .tx{flex:1;min-width:260px}.fjring .rh{font-family:'+hf+';font-size:22px;line-height:1.2;color:#fff6e2}.fjring .rh i{color:#e2c27a}'
-+'.fjring .rp{font-size:13.5px;margin-top:3px;color:rgba(244,234,212,.78)}'
-+'.fjring .rb{display:flex;flex-wrap:wrap;gap:8px}.fjring .rb a{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid #d4af5f;color:#f1dca8;white-space:nowrap}'
-+'.fjring .rb a.p{background:linear-gradient(135deg,#f3d98d,#c9a14a);color:#1a2a20;border-color:transparent}.fjring .rb a:hover{filter:brightness(1.1)}'
-+'@media(max-width:700px){.fjring .in{padding:18px}.fjring .rh{font-size:19px}}';
-document.head.appendChild(st);
-var d=document.createElement('div');d.className='fjring';
-d.innerHTML='<div class="in"><div class="ic">\uD83D\uDC8D</div><div class="tx"><div class="rh">Popping the question? New Year\u2019s Eve is one of the <i>biggest proposal nights</i> of the year.</div>'
-+'<div class="rp">Take a ring home today or design a custom one \u00B7 drop off repairs and sizing early so they\u2019re ready for the party</div></div>'
-+'<div class="rb"><a class="p" href="sms:+17027210666">Text us</a><a href="https://foreverjewelerslv.com/shop/ols/categories/ladies-diamond-ring" target="_top">Women\u2019s rings</a><a href="/engagement-ring-builder" target="_top">Build your ring</a></div></div>';
-w.parentNode.insertBefore(d,w.nextSibling);
+var docs=[document];try{var P=document.defaultView.parent.document;docs.push(P);var fs=P.querySelectorAll('iframe');for(var i=0;i<fs.length;i++){try{if(fs[i].contentDocument)docs.push(fs[i].contentDocument)}catch(e){}}}catch(e){}
+var badge=null,bd=null;
+for(var a=0;a<docs.length&&!badge;a++){var all=docs[a].querySelectorAll('span,div,b,em,small,p,i,strong');for(var b=0;b<all.length;b++){var el=all[b];if(el.children.length===0&&/^3d ring builder$/i.test(el.textContent.trim())){badge=el;bd=docs[a];break;}}}
+if(!badge||bd.querySelector('.fjring'))return;
+var n=bd.createElement('div');n.className='fjring';
+n.style.cssText='margin:12px 0 4px;font-size:13.5px;line-height:1.4;color:#f1dca8;max-width:330px';
+n.innerHTML='<span style="font-size:15px">\uD83D\uDC8D</span> <b style="color:#f3d98d">Popping the question?</b> New Year\u2019s Eve is one of the biggest proposal nights of the year. Take a ring home today or design yours. '
++'<span style="white-space:nowrap"><a href="https://foreverjewelerslv.com/shop/ols/categories/ladies-diamond-ring" target="_top" style="color:#f3d98d;font-weight:700">Women\u2019s rings \u2192</a> \u00B7 <a href="sms:+17027210666" style="color:#f3d98d;font-weight:700">Text us \u2192</a></span>';
+badge.parentNode.insertBefore(n,badge.nextSibling);
 })();
 (function(){
 var w=document.querySelector('section.fjx');if(!w||w.dataset.nyefx)return;w.dataset.nyefx='1';
