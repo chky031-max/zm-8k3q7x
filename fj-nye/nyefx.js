@@ -17,7 +17,7 @@ row.parentNode.insertBefore(n,row.nextSibling);
 (function(){
 var w=document.querySelector('section.fjx');if(!w||w.dataset.nyefx)return;w.dataset.nyefx='1';
 var old=w.querySelector('canvas');if(old)old.style.display='none';var cds=w.querySelector('.cards');if(cds)cds.style.display='none';if(/fj-nye-banner/.test(getComputedStyle(w).backgroundImage))w.style.backgroundPosition='85% 40%';
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+return;
 var cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');
 cv.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3';
 w.insertBefore(cv,w.firstChild);
