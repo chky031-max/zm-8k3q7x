@@ -4,7 +4,7 @@
 var w=document.querySelector('section.fjx');if(!w||document.querySelector('.fjring'))return;
 var hf=getComputedStyle(w.querySelector('h2')).fontFamily;
 var st=document.createElement('style');
-st.textContent='.fjring{background:linear-gradient(90deg,#0b1f17,#12291f 50%,#0b1f17);border-top:1px solid rgba(212,175,95,.35);border-bottom:1px solid rgba(212,175,95,.35);color:#f4ead4}'
+st.textContent='.fjring{width:100%;flex:0 0 100%;align-self:stretch;box-sizing:border-box;margin:0;background:linear-gradient(90deg,#0b1f17,#12291f 50%,#0b1f17);border-top:1px solid rgba(212,175,95,.35);border-bottom:1px solid rgba(212,175,95,.35);color:#f4ead4}'
 +'.fjring .in{max-width:1240px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}'
 +'.fjring .ic{font-size:30px;line-height:1}'
 +'.fjring .tx{flex:1;min-width:260px}.fjring .rh{font-family:'+hf+';font-size:22px;line-height:1.2;color:#fff6e2}.fjring .rh i{color:#e2c27a}'
