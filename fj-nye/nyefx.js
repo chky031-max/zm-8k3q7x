@@ -1,26 +1,23 @@
 (function(){var tries=0;function findDoc(){var q='section.fjx .bt';if(document.querySelector(q))return document;var ds=[];try{ds.push(parent.document)}catch(e){}for(var i=0;i<ds.length;i++){var d=ds[i];if(d.querySelector(q))return d;var fs=d.querySelectorAll('iframe');for(var j=0;j<fs.length;j++){try{var cd=fs[j].contentDocument;if(cd&&cd.querySelector(q))return cd}catch(e){}}}return null}function go(){var D=findDoc();if(!D){if(tries++<60)setTimeout(go,250);return;}
 (function(document){
 (function(){
-var w=document.querySelector('section.fjx');if(!w||w.querySelector('.fjring'))return;
-var bt=w.querySelector('.bt');if(!bt)return;
+var w=document.querySelector('section.fjx');if(!w||document.querySelector('.fjring'))return;
 var hf=getComputedStyle(w.querySelector('h2')).fontFamily;
 var st=document.createElement('style');
-st.textContent='.fjring{margin-top:22px;max-width:520px;padding:16px 18px;border:1px solid rgba(212,175,95,.55);border-radius:16px;background:linear-gradient(135deg,rgba(8,30,22,.78),rgba(20,48,36,.62));backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.35);color:#f4ead4;position:relative;z-index:4}'
-+'.fjring .rk{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#d9b66a;font-weight:700}'
-+'.fjring .rh{font-family:'+hf+';font-size:24px;line-height:1.15;margin:4px 0 6px;color:#fff6e2}.fjring .rh i{color:#e2c27a}'
-+'.fjring .rp{font-size:14px;line-height:1.45;margin:0 0 12px;color:rgba(244,234,212,.88)}'
-+'.fjring .rb{display:flex;flex-wrap:wrap;gap:8px}.fjring .rb a{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:9px 14px;border-radius:999px;border:1px solid #d4af5f;color:#f1dca8}'
+st.textContent='.fjring{background:linear-gradient(90deg,#0b1f17,#12291f 50%,#0b1f17);border-top:1px solid rgba(212,175,95,.35);border-bottom:1px solid rgba(212,175,95,.35);color:#f4ead4}'
++'.fjring .in{max-width:1240px;margin:0 auto;padding:22px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}'
++'.fjring .ic{font-size:30px;line-height:1}'
++'.fjring .tx{flex:1;min-width:260px}.fjring .rh{font-family:'+hf+';font-size:22px;line-height:1.2;color:#fff6e2}.fjring .rh i{color:#e2c27a}'
++'.fjring .rp{font-size:13.5px;margin-top:3px;color:rgba(244,234,212,.78)}'
++'.fjring .rb{display:flex;flex-wrap:wrap;gap:8px}.fjring .rb a{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:10px 16px;border-radius:999px;border:1px solid #d4af5f;color:#f1dca8;white-space:nowrap}'
 +'.fjring .rb a.p{background:linear-gradient(135deg,#f3d98d,#c9a14a);color:#1a2a20;border-color:transparent}.fjring .rb a:hover{filter:brightness(1.1)}'
-+'.fjring .rf{margin-top:12px;padding-top:10px;border-top:1px solid rgba(212,175,95,.25);font-size:12.5px;color:rgba(244,234,212,.8)}.fjring .rf b{color:#e2c27a}'
-+'@media(max-width:700px){.fjring{margin:18px auto 0}.fjring .rh{font-size:21px}}';
++'@media(max-width:700px){.fjring .in{padding:18px}.fjring .rh{font-size:19px}}';
 document.head.appendChild(st);
 var d=document.createElement('div');d.className='fjring';
-d.innerHTML='<div class="rk">\uD83D\uDC8D Popping the question?</div>'
-+'<div class="rh">New Year\u2019s Eve is one of the <i>biggest proposal nights</i> of the year.</div>'
-+'<p class="rp">Pick a ring in store and take it home today, or design a custom one. Text us what you have in mind and we\u2019ll help you get it before midnight.</p>'
-+'<div class="rb"><a class="p" href="sms:+17027210666">Text us now</a><a href="https://foreverjewelerslv.com/shop/ols/categories/ladies-diamond-ring" target="_top">Women\u2019s rings</a><a href="/engagement-ring-builder" target="_top">Build your ring</a></div>'
-+'<div class="rf"><b>Ready for NYE:</b> walk out with in-stock pieces \u00B7 drop off repairs, sizing and cleaning early so they\u2019re ready for the party \u00B7 layaway &amp; financing</div>';
-bt.parentNode.insertBefore(d,bt.nextSibling);
+d.innerHTML='<div class="in"><div class="ic">\uD83D\uDC8D</div><div class="tx"><div class="rh">Popping the question? New Year\u2019s Eve is one of the <i>biggest proposal nights</i> of the year.</div>'
++'<div class="rp">Take a ring home today or design a custom one \u00B7 drop off repairs and sizing early so they\u2019re ready for the party</div></div>'
++'<div class="rb"><a class="p" href="sms:+17027210666">Text us</a><a href="https://foreverjewelerslv.com/shop/ols/categories/ladies-diamond-ring" target="_top">Women\u2019s rings</a><a href="/engagement-ring-builder" target="_top">Build your ring</a></div></div>';
+w.parentNode.insertBefore(d,w.nextSibling);
 })();
 (function(){
 var w=document.querySelector('section.fjx');if(!w||w.dataset.nyefx)return;w.dataset.nyefx='1';
