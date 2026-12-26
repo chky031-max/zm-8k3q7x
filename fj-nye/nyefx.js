@@ -5,11 +5,14 @@ var docs=[document];try{var P=document.defaultView.parent.document;docs.push(P);
 var badge=null,bd=null;
 for(var a=0;a<docs.length&&!badge;a++){var all=docs[a].querySelectorAll('span,div,b,em,small,p,i,strong');for(var b=0;b<all.length;b++){var el=all[b];if(el.children.length===0&&/^3d ring builder$/i.test(el.textContent.trim())){badge=el;bd=docs[a];break;}}}
 if(!badge||bd.querySelector('.fjring'))return;
+var row=badge;while(row.parentElement&&!/3d name plate builder/i.test(row.parentElement.textContent))row=row.parentElement;
+var card=row;row=row.parentElement;if(!row)return;
 var n=bd.createElement('div');n.className='fjring';
-n.style.cssText='all:unset;display:block;margin:12px 0 4px;font-size:13.5px;line-height:1.4;color:#f1dca8;max-width:330px';
-n.innerHTML='<span style="font-size:15px">\uD83D\uDC8D</span> <b style="color:#f3d98d">Popping the question?</b> New Year\u2019s Eve is one of the biggest proposal nights of the year. Take a ring home today or design yours. '
-+'<span style="all:unset;white-space:nowrap"><a href="https://foreverjewelerslv.com/shop/ols/categories/ladies-diamond-ring" target="_top" style="all:unset;cursor:pointer;color:#f3d98d;font-weight:700;text-decoration:underline">Women\u2019s rings \u2192</a> \u00B7 <a href="sms:+17027210666" style="all:unset;cursor:pointer;color:#f3d98d;font-weight:700;text-decoration:underline">Text us \u2192</a></span>';
-badge.parentNode.insertBefore(n,badge.nextSibling);
+n.style.cssText='all:unset;display:block;box-sizing:border-box;width:100%;max-width:'+row.offsetWidth+'px;margin:22px auto 0;text-align:center;font-family:inherit;font-size:15px;line-height:1.5;color:rgba(244,234,212,.85)';
+var L='all:unset;cursor:pointer;color:#f3d98d;font-weight:700;text-decoration:underline;text-underline-offset:3px';
+n.innerHTML='<span style="all:unset">\uD83D\uDC8D <b style="all:unset;color:#f3d98d;font-weight:700">Popping the question?</b> New Year\u2019s Eve is one of the biggest proposal nights of the year. Take a ring home today or design yours. </span>'
++'<span style="all:unset;white-space:nowrap"><a href="https://foreverjewelerslv.com/shop/ols/categories/ladies-diamond-ring" target="_top" style="'+L+'">Women\u2019s rings \u2192</a> <span style="all:unset;opacity:.5">\u00B7</span> <a href="sms:+17027210666" style="'+L+'">Text us \u2192</a></span>';
+row.parentNode.insertBefore(n,row.nextSibling);
 })();
 (function(){
 var w=document.querySelector('section.fjx');if(!w||w.dataset.nyefx)return;w.dataset.nyefx='1';
@@ -45,7 +48,7 @@ function frame(t){
   var dt=last?Math.min((t-last)/1000,0.05):0.016;last=t;
   c.clearRect(0,0,W,H);
   for(var i=0;i<seq.length;i++)drawSeq(seq[i],dt);
-  nextBoom-=dt*1000;if(nextBoom<=0){boom();nextBoom=rnd(1800,3400);}
+  nextBoom-=dt*1000;if(nextBoom<=0){boom();nextBoom=rnd(1100,2300);if(Math.random()<0.3)setTimeout(boom,350);}
   c.globalCompositeOperation='lighter';c.lineCap='round';
   for(var k=sparks.length-1;k>=0;k--){var p=sparks[k];p.life+=dt;if(p.life>p.max){sparks.splice(k,1);continue;}
     p.px=p.x;p.py=p.y;p.vx*=Math.pow(0.35,dt);p.vy=p.vy*Math.pow(0.35,dt)+70*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
@@ -56,7 +59,7 @@ function frame(t){
   c.globalCompositeOperation='source-over';
   requestAnimationFrame(frame);
 }
-function init(){size();var n=Math.round(Math.min(70,W/26));seq=[];for(var i=0;i<n;i++)seq.push(mkSeq(false));}
+function init(){size();var n=0;seq=[];for(var i=0;i<n;i++)seq.push(mkSeq(false));}
 init();document.defaultView.addEventListener('resize',function(){size();});
 if('IntersectionObserver'in document.defaultView){new document.defaultView.IntersectionObserver(function(e){var v=e[0].isIntersecting;if(v&&!on){on=true;requestAnimationFrame(frame);}on=v;}).observe(w);}
 requestAnimationFrame(frame);
