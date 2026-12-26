@@ -6,9 +6,9 @@ var badge=null,bd=null;
 for(var a=0;a<docs.length&&!badge;a++){var all=docs[a].querySelectorAll('span,div,b,em,small,p,i,strong');for(var b=0;b<all.length;b++){var el=all[b];if(el.children.length===0&&/^3d ring builder$/i.test(el.textContent.trim())){badge=el;bd=docs[a];break;}}}
 if(!badge||bd.querySelector('.fjring'))return;
 var n=bd.createElement('div');n.className='fjring';
-n.style.cssText='margin:12px 0 4px;font-size:13.5px;line-height:1.4;color:#f1dca8;max-width:330px';
+n.style.cssText='all:unset;display:block;margin:12px 0 4px;font-size:13.5px;line-height:1.4;color:#f1dca8;max-width:330px';
 n.innerHTML='<span style="font-size:15px">\uD83D\uDC8D</span> <b style="color:#f3d98d">Popping the question?</b> New Year\u2019s Eve is one of the biggest proposal nights of the year. Take a ring home today or design yours. '
-+'<span style="white-space:nowrap"><a href="https://foreverjewelerslv.com/shop/ols/categories/ladies-diamond-ring" target="_top" style="color:#f3d98d;font-weight:700">Women\u2019s rings \u2192</a> \u00B7 <a href="sms:+17027210666" style="color:#f3d98d;font-weight:700">Text us \u2192</a></span>';
++'<span style="all:unset;white-space:nowrap"><a href="https://foreverjewelerslv.com/shop/ols/categories/ladies-diamond-ring" target="_top" style="all:unset;cursor:pointer;color:#f3d98d;font-weight:700;text-decoration:underline">Women\u2019s rings \u2192</a> \u00B7 <a href="sms:+17027210666" style="all:unset;cursor:pointer;color:#f3d98d;font-weight:700;text-decoration:underline">Text us \u2192</a></span>';
 badge.parentNode.insertBefore(n,badge.nextSibling);
 })();
 (function(){
